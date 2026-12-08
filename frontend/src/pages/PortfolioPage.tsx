@@ -97,7 +97,7 @@ export function PortfolioPage() {
   }, []);
 
   useEffect(() => {
-    const sectionIds = ['hero', 'about', 'skills', 'experience', 'projects', 'architecture', 'github', 'contact'];
+    const sectionIds = ['hero', 'about', 'skills', 'experience', 'projects', 'architecture', 'github', 'notes', 'contact'];
     const observer = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -121,7 +121,7 @@ export function PortfolioPage() {
     const el = document.getElementById(id);
     if (!el) return;
     if (lenisRef.current) {
-      lenisRef.current.scrollTo(el, { offset: -64 });
+      lenisRef.current.scrollTo(el, { offset: -84 });
     } else {
       el.scrollIntoView({ behavior: 'smooth' });
     }
@@ -137,7 +137,7 @@ export function PortfolioPage() {
       <div
         ref={progressBarRef}
         aria-hidden="true"
-        className="fixed left-0 right-0 top-0 z-[60] h-[2px] origin-left scale-x-0 bg-gradient-to-r from-indigo-500 via-cyan-400 to-purple-500"
+        className="fixed left-0 right-0 top-0 z-[60] h-[2px] origin-left scale-x-0 bg-[var(--accent-primary)]"
       />
 
       <Navbar

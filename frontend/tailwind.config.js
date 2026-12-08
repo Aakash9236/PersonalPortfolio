@@ -11,10 +11,10 @@ export default {
       },
       colors: {
         obsidian: {
-          950: '#05060A',
-          900: '#090B11',
-          850: '#0E111A',
-          800: '#131722',
+          950: '#09090B',
+          900: '#111114',
+          850: '#18181D',
+          800: '#1F1F26',
         },
         brand: {
           primary: 'rgb(var(--color-primary) / <alpha-value>)',

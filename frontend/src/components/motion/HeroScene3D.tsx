@@ -30,18 +30,18 @@ function TelemetryLattice() {
 
   return (
     <>
-      <ambientLight intensity={0.6} />
-      <pointLight position={[4, 4, 4]} intensity={1.8} color="#22d3ee" />
-      <pointLight position={[-4, -2, 3]} intensity={1.5} color="#818cf8" />
+      <ambientLight intensity={0.5} />
+      <pointLight position={[4, 4, 4]} intensity={1.2} color="#3b82f6" />
+      <pointLight position={[-4, -2, 3]} intensity={0.9} color="#60a5fa" />
 
       <group ref={groupRef} position={[2.6, 0.2, -1.2]}>
         <mesh>
           <icosahedronGeometry args={[1.65, 1]} />
-          <meshStandardMaterial color="#6366f1" wireframe transparent opacity={0.22} />
+          <meshStandardMaterial color="#2563eb" wireframe transparent opacity={0.14} />
         </mesh>
         <mesh rotation={[0.5, 0.8, 0]}>
-          <torusGeometry args={[2.25, 0.015, 16, 100]} />
-          <meshBasicMaterial color="#22d3ee" transparent opacity={0.35} />
+          <torusGeometry args={[2.25, 0.012, 16, 100]} />
+          <meshBasicMaterial color="#94a3b8" transparent opacity={0.18} />
         </mesh>
       </group>
 
@@ -49,7 +49,7 @@ function TelemetryLattice() {
         <bufferGeometry>
           <bufferAttribute attach="attributes-position" count={particles.length / 3} array={particles} itemSize={3} />
         </bufferGeometry>
-        <pointsMaterial size={0.032} color="#a5b4fc" transparent opacity={0.55} sizeAttenuation />
+        <pointsMaterial size={0.026} color="#94a3b8" transparent opacity={0.32} sizeAttenuation />
       </points>
     </>
   );

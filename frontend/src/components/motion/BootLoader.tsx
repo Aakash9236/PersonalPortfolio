@@ -46,17 +46,17 @@ export function BootLoader({ onComplete }: BootLoaderProps) {
           initial={{ opacity: 1 }}
           exit={{ opacity: 0, filter: 'blur(12px)', scale: 1.03 }}
           transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#05060a] px-6 text-white"
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#09090b] px-6 text-[#fafafa]"
         >
           <div className="w-full max-w-md space-y-6">
-            <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.22em] text-slate-400">
+            <div className="flex items-center justify-between font-mono text-xs uppercase tracking-[0.22em] text-zinc-400">
               <span>AKG // SYSTEM BOOT</span>
-              <span className="text-cyan-400">{String(progress).padStart(3, '0')}%</span>
+              <span className="text-blue-400">{String(progress).padStart(3, '0')}%</span>
             </div>
 
             <div className="overflow-hidden rounded-full bg-white/10 p-[2px]">
               <motion.div
-                className="h-1.5 rounded-full bg-gradient-to-r from-indigo-500 via-cyan-400 to-purple-500"
+                className="h-1.5 rounded-full bg-blue-500"
                 style={{ width: `${progress}%` }}
               />
             </div>

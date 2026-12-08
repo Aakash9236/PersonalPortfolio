@@ -42,7 +42,7 @@ export function CustomCursor() {
           width: hoveringInteractive ? 42 : 20,
           height: hoveringInteractive ? 42 : 20,
           opacity: hoveringInteractive ? 0.9 : 0.55,
-          borderColor: hoveringInteractive ? 'rgba(34,211,238,0.85)' : 'rgba(129,140,248,0.6)',
+          borderColor: hoveringInteractive ? 'rgba(59,130,246,0.85)' : 'rgba(161,161,170,0.55)',
         }}
         transition={{ type: 'spring', stiffness: 360, damping: 26 }}
         className="-translate-x-1/2 -translate-y-1/2 rounded-full border backdrop-blur-[1px]"

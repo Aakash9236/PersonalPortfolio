@@ -6,13 +6,13 @@ import type { GitHubTelemetry } from '../types/portfolio';
 
 const langColorMap: Record<string, string> = {
   TypeScript: '#3178c6',
-  JavaScript: '#f7df1e',
-  Dart: '#00b4ab',
-  Go: '#00add8',
+  JavaScript: '#eab308',
+  Dart: '#0ea5e9',
+  Go: '#3b82f6',
   Java: '#b07219',
-  Kotlin: '#a97bff',
+  Kotlin: '#8b5cf6',
   HTML: '#e34c26',
-  CSS: '#563d7c',
+  CSS: '#64748b',
 };
 
 export function GitHubSection() {
@@ -40,7 +40,7 @@ export function GitHubSection() {
               setData({
                 source: 'direct-github-api',
                 profile: u,
-                pinnedRepos: repos.slice(0, 4),
+                pinnedRepos: repos.slice(0, 6),
                 latestRepos: repos.slice(0, 6),
                 languages: [
                   { name: 'Dart', count: 5, percentage: 34 },
@@ -67,24 +67,26 @@ export function GitHubSection() {
     };
   }, []);
 
-  // Deterministic 14x7 contribution matrix derived from live event count
+  // Deterministic 12x7 contribution matrix derived from live event count
   const cells = Array.from({ length: 84 }, (_, idx) => {
     const seed = ((idx * 17 + (data?.recentEvents.length || 5) * 7) % 10) / 10;
-    if (seed > 0.78) return 'bg-cyan-400';
-    if (seed > 0.55) return 'bg-indigo-500/80';
-    if (seed > 0.32) return 'bg-indigo-500/35';
-    return 'bg-white/5';
+    if (seed > 0.78) return 'bg-[var(--accent-primary)]';
+    if (seed > 0.55) return 'bg-[var(--accent-secondary)] opacity-85';
+    if (seed > 0.32) return 'bg-[var(--accent-secondary)] opacity-40';
+    return 'bg-[var(--bg-pill)]';
   });
 
+  const reposToDisplay = (data?.pinnedRepos?.length ? data.pinnedRepos : data?.latestRepos || []).slice(0, 6);
+
   return (
-    <section id="github" className="relative py-24 sm:py-32">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6">
-        <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+    <section id="github" className="section-shell">
+      <div className="section-container">
+        <div className="section-header">
           <div>
-            <span className="font-mono text-xs uppercase tracking-[0.2em] text-cyan-400">
+            <span className="font-mono text-xs uppercase tracking-[0.2em] text-[var(--accent-primary)]">
               06 // LIVE GITHUB TELEMETRY
             </span>
-            <h2 className="mt-2 font-display text-3xl font-bold sm:text-5xl">
+            <h2 className="mt-2 font-display text-3xl font-bold text-[var(--text-primary)] sm:text-4xl lg:text-[2.75rem]">
               Open Source &amp; <span className="text-aurora-gradient">Commit Pulse</span>
             </h2>
           </div>
@@ -93,34 +95,38 @@ export function GitHubSection() {
             href={data?.profile.html_url || 'https://github.com/Aakash9236'}
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 font-mono text-xs font-medium transition hover:border-cyan-400/50"
+            className="inline-flex min-h-[42px] w-fit items-center gap-2 rounded-2xl border border-[var(--border-subtle)] bg-[var(--bg-surface)] px-4 py-2.5 font-mono text-xs font-medium text-[var(--text-primary)] transition hover:border-[var(--border-strong)]"
           >
             <Github className="h-4 w-4" />
             <span>@{data?.profile.login || 'Aakash9236'}</span>
-            <ArrowUpRight className="h-3.5 w-3.5 text-cyan-400" />
+            <ArrowUpRight className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
           </a>
         </div>
 
         <div className="grid gap-6 lg:grid-cols-12">
           {/* Left Profile, Contribution Graph & Languages */}
-          <div className="space-y-6 lg:col-span-5">
-            <div className="surface-card rounded-3xl p-6">
-              <div className="flex items-center justify-between">
-                <div>
-                  <div className="font-mono text-[10px] uppercase tracking-wider text-emerald-400">
+          <div className="min-w-0 space-y-5 lg:col-span-5">
+            <div className="surface-card rounded-3xl p-5 sm:p-6">
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <div className="min-w-0">
+                  <div className="font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--accent-emerald)]">
                     {loading ? 'SYNCING GITHUB API...' : `SYNCED // ${data?.source || 'LIVE'}`}
                   </div>
-                  <h3 className="mt-1 font-display text-xl font-bold">
+                  <h3 className="mt-1 font-display text-xl font-bold text-[var(--text-primary)]">
                     {data?.profile.name || 'Aakash Kumar Gupta'}
                   </h3>
                 </div>
-                <div className="grid grid-cols-2 gap-3 text-center font-mono text-xs">
-                  <div className="rounded-xl border border-[var(--border-subtle)] bg-white/5 px-3 py-2">
-                    <div className="font-bold text-cyan-400">{data?.profile.public_repos ?? '—'}</div>
+                <div className="grid grid-cols-2 gap-2.5 text-center font-mono text-xs">
+                  <div className="card-inset rounded-xl px-3 py-2">
+                    <div className="font-bold text-[var(--accent-primary)]">
+                      {data?.profile.public_repos ?? '—'}
+                    </div>
                     <div className="text-[10px] text-[var(--text-muted)]">Repos</div>
                   </div>
-                  <div className="rounded-xl border border-[var(--border-subtle)] bg-white/5 px-3 py-2">
-                    <div className="font-bold text-indigo-400">{data?.profile.followers ?? '—'}</div>
+                  <div className="card-inset rounded-xl px-3 py-2">
+                    <div className="font-bold text-[var(--accent-secondary)]">
+                      {data?.profile.followers ?? '—'}
+                    </div>
                     <div className="text-[10px] text-[var(--text-muted)]">Followers</div>
                   </div>
                 </div>
@@ -130,14 +136,14 @@ export function GitHubSection() {
               <div className="mt-6">
                 <div className="mb-2.5 flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
                   <span className="flex items-center gap-1.5">
-                    <Activity className="h-3.5 w-3.5 text-cyan-400" />
+                    <Activity className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
                     CONTRIBUTION CADENCE
                   </span>
                   <span>12-Week Window</span>
                 </div>
-                <div className="grid grid-cols-12 gap-1.5 rounded-2xl border border-[var(--border-subtle)] bg-black/25 p-3">
+                <div className="card-inset grid grid-cols-12 gap-1 rounded-2xl p-2.5 sm:gap-1.5 sm:p-3">
                   {cells.map((bg, i) => (
-                    <span key={i} className={`h-3 w-full rounded-[3px] ${bg}`} />
+                    <span key={i} className={`h-2.5 w-full rounded-[3px] sm:h-3 ${bg}`} />
                   ))}
                 </div>
               </div>
@@ -147,13 +153,13 @@ export function GitHubSection() {
                 <div className="mb-2.5 font-mono text-[11px] uppercase text-[var(--text-muted)]">
                   Language Distribution
                 </div>
-                <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-white/10">
+                <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-pill)]">
                   {(data?.languages || []).map((lang) => (
                     <div
                       key={lang.name}
                       style={{
                         width: `${lang.percentage}%`,
-                        backgroundColor: langColorMap[lang.name] || '#818cf8',
+                        backgroundColor: langColorMap[lang.name] || '#2563eb',
                       }}
                       title={`${lang.name}: ${lang.percentage}%`}
                     />
@@ -161,10 +167,10 @@ export function GitHubSection() {
                 </div>
                 <div className="mt-3 flex flex-wrap gap-3 font-mono text-[11px]">
                   {(data?.languages || []).map((lang) => (
-                    <span key={lang.name} className="inline-flex items-center gap-1.5">
+                    <span key={lang.name} className="inline-flex items-center gap-1.5 text-[var(--text-primary)]">
                       <span
                         className="h-2 w-2 rounded-full"
-                        style={{ backgroundColor: langColorMap[lang.name] || '#818cf8' }}
+                        style={{ backgroundColor: langColorMap[lang.name] || '#2563eb' }}
                       />
                       <span>{lang.name}</span>
                       <span className="text-[var(--text-muted)]">{lang.percentage}%</span>
@@ -175,8 +181,8 @@ export function GitHubSection() {
             </div>
 
             {/* Recent Commit / Event Stream */}
-            <div className="surface-card rounded-3xl p-6">
-              <div className="mb-3 flex items-center gap-2 font-mono text-xs text-cyan-400">
+            <div className="surface-card rounded-3xl p-5 sm:p-6">
+              <div className="mb-3 flex items-center gap-2 font-mono text-xs font-semibold text-[var(--accent-primary)]">
                 <GitCommit className="h-4 w-4" />
                 <span>RECENT ACTIVITY STREAM</span>
               </div>
@@ -184,9 +190,9 @@ export function GitHubSection() {
                 {(data?.recentEvents || []).slice(0, 4).map((ev, idx) => (
                   <div
                     key={ev.id || idx}
-                    className="flex items-center justify-between rounded-xl border border-[var(--border-subtle)] bg-white/[0.02] px-3 py-2"
+                    className="card-inset flex items-center justify-between gap-2 rounded-xl px-3 py-2"
                   >
-                    <span className="truncate text-[var(--text-secondary)]">
+                    <span className="min-w-0 truncate text-[var(--text-secondary)]">
                       {ev.type?.replace('Event', '') || 'Push'} → {ev.repo?.name || 'Aakash9236'}
                     </span>
                     <span className="shrink-0 text-[10px] text-[var(--text-muted)]">
@@ -195,7 +201,7 @@ export function GitHubSection() {
                   </div>
                 ))}
                 {(!data?.recentEvents || data.recentEvents.length === 0) && (
-                  <div className="rounded-xl border border-[var(--border-subtle)] bg-white/[0.02] px-3 py-2.5 text-[var(--text-muted)]">
+                  <div className="card-inset rounded-xl px-3 py-2.5 text-[var(--text-muted)]">
                     Continuous production commits across mobile, Go &amp; React repositories.
                   </div>
                 )}
@@ -204,8 +210,8 @@ export function GitHubSection() {
           </div>
 
           {/* Right Pinned & Latest Repositories */}
-          <div className="grid gap-4 sm:grid-cols-2 lg:col-span-7">
-            {(data?.pinnedRepos?.length ? data.pinnedRepos : data?.latestRepos || []).slice(0, 4).map((repo, idx) => (
+          <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:col-span-7 lg:content-start">
+            {reposToDisplay.map((repo, idx) => (
               <motion.a
                 key={repo.id}
                 href={repo.html_url}
@@ -214,38 +220,40 @@ export function GitHubSection() {
                 initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
-                transition={{ delay: idx * 0.08 }}
+                transition={{ delay: idx * 0.06 }}
                 whileHover={{ y: -4 }}
-                className="surface-card flex flex-col justify-between rounded-3xl p-5"
+                className="surface-card flex min-w-0 flex-col justify-between rounded-3xl p-5 sm:p-6"
               >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="rounded-lg bg-indigo-500/10 px-2 py-0.5 font-mono text-[10px] text-indigo-300">
+                <div className="min-w-0">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="accent-badge rounded-lg px-2 py-0.5 font-mono text-[10px] font-medium">
                       {idx < 2 ? 'FEATURED REPO' : 'REPOSITORY'}
                     </span>
                     <ArrowUpRight className="h-4 w-4 text-[var(--text-muted)]" />
                   </div>
-                  <h4 className="mt-3 font-display text-lg font-bold">{repo.name}</h4>
+                  <h4 className="mt-3 truncate font-display text-lg font-bold text-[var(--text-primary)]">
+                    {repo.name}
+                  </h4>
                   <p className="mt-1.5 line-clamp-3 text-xs leading-relaxed text-[var(--text-secondary)]">
                     {repo.description || 'Production software engineering repository & experimental modules.'}
                   </p>
                 </div>
 
                 <div className="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 font-mono text-[11px] text-[var(--text-muted)]">
-                  <span className="inline-flex items-center gap-1.5">
+                  <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
                     <span
                       className="h-2 w-2 rounded-full"
-                      style={{ backgroundColor: langColorMap[repo.language || ''] || '#22d3ee' }}
+                      style={{ backgroundColor: langColorMap[repo.language || ''] || '#2563eb' }}
                     />
                     {repo.language || 'Code'}
                   </span>
                   <div className="flex items-center gap-3">
                     <span className="inline-flex items-center gap-1">
-                      <Star className="h-3.5 w-3.5 text-amber-400" />
+                      <Star className="h-3.5 w-3.5 text-[var(--accent-amber)]" />
                       {repo.stargazers_count}
                     </span>
                     <span className="inline-flex items-center gap-1">
-                      <GitBranch className="h-3.5 w-3.5 text-cyan-400" />
+                      <GitBranch className="h-3.5 w-3.5 text-[var(--accent-secondary)]" />
                       {repo.forks_count}
                     </span>
                   </div>
