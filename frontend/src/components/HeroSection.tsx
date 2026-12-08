@@ -59,7 +59,7 @@ export function HeroSection({ onExploreProjects, onContact }: HeroSectionProps) 
   return (
     <section
       id="hero"
-      className="relative flex min-h-screen items-center overflow-hidden pb-14 pt-24 sm:pb-20 sm:pt-28 lg:pt-32"
+      className="relative flex items-center overflow-hidden pb-8 pt-24 sm:pb-10 sm:pt-28 lg:pb-12 lg:pt-32"
     >
       <Suspense fallback={null}>
         <HeroScene3D />

@@ -7,12 +7,15 @@ import type { GitHubTelemetry } from '../types/portfolio';
 const langColorMap: Record<string, string> = {
   TypeScript: '#3178c6',
   JavaScript: '#eab308',
-  Dart: '#0ea5e9',
-  Go: '#3b82f6',
+  Dart: '#00b4ab',
+  Go: '#00add8',
   Java: '#b07219',
-  Kotlin: '#8b5cf6',
+  Kotlin: '#a97bff',
+  'C++': '#f34b7d',
+  C: '#555555',
+  Python: '#3572a5',
   HTML: '#e34c26',
-  CSS: '#64748b',
+  CSS: '#563d7c',
 };
 
 export function GitHubSection() {
@@ -40,7 +43,7 @@ export function GitHubSection() {
               setData({
                 source: 'direct-github-api',
                 profile: u,
-                pinnedRepos: repos.slice(0, 6),
+                pinnedRepos: repos.slice(0, 4),
                 latestRepos: repos.slice(0, 6),
                 languages: [
                   { name: 'Dart', count: 5, percentage: 34 },
@@ -76,7 +79,8 @@ export function GitHubSection() {
     return 'bg-[var(--bg-pill)]';
   });
 
-  const reposToDisplay = (data?.pinnedRepos?.length ? data.pinnedRepos : data?.latestRepos || []).slice(0, 6);
+  const reposToDisplay = (data?.pinnedRepos?.length ? data.pinnedRepos : data?.latestRepos || []).slice(0, 4);
+  const recentEvents = (data?.recentEvents || []).slice(0, 4);
 
   return (
     <section id="github" className="section-shell">
@@ -103,114 +107,85 @@ export function GitHubSection() {
           </a>
         </div>
 
-        <div className="grid gap-6 lg:grid-cols-12">
+        {/* Top Row: Flush Equal-Height Profile Card + 2x2 Equal-Height Repository Grid */}
+        <div className="grid items-stretch gap-5 lg:grid-cols-12">
           {/* Left Profile, Contribution Graph & Languages */}
-          <div className="min-w-0 space-y-5 lg:col-span-5">
-            <div className="surface-card rounded-3xl p-5 sm:p-6">
-              <div className="flex flex-wrap items-center justify-between gap-4">
-                <div className="min-w-0">
-                  <div className="font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--accent-emerald)]">
-                    {loading ? 'SYNCING GITHUB API...' : `SYNCED // ${data?.source || 'LIVE'}`}
-                  </div>
-                  <h3 className="mt-1 font-display text-xl font-bold text-[var(--text-primary)]">
-                    {data?.profile.name || 'Aakash Kumar Gupta'}
-                  </h3>
+          <div className="surface-card flex min-w-0 flex-col justify-between rounded-3xl p-5 sm:p-6 lg:col-span-5">
+            <div className="flex flex-wrap items-center justify-between gap-4">
+              <div className="min-w-0">
+                <div className="font-mono text-[10px] font-medium uppercase tracking-wider text-[var(--accent-emerald)]">
+                  {loading ? 'SYNCING GITHUB API...' : `SYNCED // ${data?.source || 'LIVE'}`}
                 </div>
-                <div className="grid grid-cols-2 gap-2.5 text-center font-mono text-xs">
-                  <div className="card-inset rounded-xl px-3 py-2">
-                    <div className="font-bold text-[var(--accent-primary)]">
-                      {data?.profile.public_repos ?? '—'}
-                    </div>
-                    <div className="text-[10px] text-[var(--text-muted)]">Repos</div>
-                  </div>
-                  <div className="card-inset rounded-xl px-3 py-2">
-                    <div className="font-bold text-[var(--accent-secondary)]">
-                      {data?.profile.followers ?? '—'}
-                    </div>
-                    <div className="text-[10px] text-[var(--text-muted)]">Followers</div>
-                  </div>
-                </div>
+                <h3 className="mt-1 font-display text-xl font-bold text-[var(--text-primary)]">
+                  {data?.profile.name || 'Aakash Kumar Gupta'}
+                </h3>
               </div>
-
-              {/* Contribution Matrix */}
-              <div className="mt-6">
-                <div className="mb-2.5 flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
-                  <span className="flex items-center gap-1.5">
-                    <Activity className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
-                    CONTRIBUTION CADENCE
-                  </span>
-                  <span>12-Week Window</span>
+              <div className="grid grid-cols-2 gap-2.5 text-center font-mono text-xs">
+                <div className="card-inset rounded-xl px-3 py-2">
+                  <div className="font-bold text-[var(--accent-primary)]">
+                    {data?.profile.public_repos ?? '—'}
+                  </div>
+                  <div className="text-[10px] text-[var(--text-muted)]">Repos</div>
                 </div>
-                <div className="card-inset grid grid-cols-12 gap-1 rounded-2xl p-2.5 sm:gap-1.5 sm:p-3">
-                  {cells.map((bg, i) => (
-                    <span key={i} className={`h-2.5 w-full rounded-[3px] sm:h-3 ${bg}`} />
-                  ))}
-                </div>
-              </div>
-
-              {/* Language Breakdown */}
-              <div className="mt-6">
-                <div className="mb-2.5 font-mono text-[11px] uppercase text-[var(--text-muted)]">
-                  Language Distribution
-                </div>
-                <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-pill)]">
-                  {(data?.languages || []).map((lang) => (
-                    <div
-                      key={lang.name}
-                      style={{
-                        width: `${lang.percentage}%`,
-                        backgroundColor: langColorMap[lang.name] || '#2563eb',
-                      }}
-                      title={`${lang.name}: ${lang.percentage}%`}
-                    />
-                  ))}
-                </div>
-                <div className="mt-3 flex flex-wrap gap-3 font-mono text-[11px]">
-                  {(data?.languages || []).map((lang) => (
-                    <span key={lang.name} className="inline-flex items-center gap-1.5 text-[var(--text-primary)]">
-                      <span
-                        className="h-2 w-2 rounded-full"
-                        style={{ backgroundColor: langColorMap[lang.name] || '#2563eb' }}
-                      />
-                      <span>{lang.name}</span>
-                      <span className="text-[var(--text-muted)]">{lang.percentage}%</span>
-                    </span>
-                  ))}
+                <div className="card-inset rounded-xl px-3 py-2">
+                  <div className="font-bold text-[var(--accent-secondary)]">
+                    {data?.profile.followers ?? '—'}
+                  </div>
+                  <div className="text-[10px] text-[var(--text-muted)]">Followers</div>
                 </div>
               </div>
             </div>
 
-            {/* Recent Commit / Event Stream */}
-            <div className="surface-card rounded-3xl p-5 sm:p-6">
-              <div className="mb-3 flex items-center gap-2 font-mono text-xs font-semibold text-[var(--accent-primary)]">
-                <GitCommit className="h-4 w-4" />
-                <span>RECENT ACTIVITY STREAM</span>
+            {/* Contribution Matrix */}
+            <div className="mt-5">
+              <div className="mb-2 flex items-center justify-between font-mono text-[11px] text-[var(--text-muted)]">
+                <span className="flex items-center gap-1.5">
+                  <Activity className="h-3.5 w-3.5 text-[var(--accent-primary)]" />
+                  CONTRIBUTION CADENCE
+                </span>
+                <span>12-Week Window</span>
               </div>
-              <div className="space-y-2.5 font-mono text-xs">
-                {(data?.recentEvents || []).slice(0, 4).map((ev, idx) => (
-                  <div
-                    key={ev.id || idx}
-                    className="card-inset flex items-center justify-between gap-2 rounded-xl px-3 py-2"
-                  >
-                    <span className="min-w-0 truncate text-[var(--text-secondary)]">
-                      {ev.type?.replace('Event', '') || 'Push'} → {ev.repo?.name || 'Aakash9236'}
-                    </span>
-                    <span className="shrink-0 text-[10px] text-[var(--text-muted)]">
-                      {ev.created_at ? new Date(ev.created_at).toLocaleDateString() : 'Recent'}
-                    </span>
-                  </div>
+              <div className="card-inset grid grid-cols-12 gap-1 rounded-2xl p-2.5 sm:gap-1.5 sm:p-3">
+                {cells.map((bg, i) => (
+                  <span key={i} className={`h-2.5 w-full rounded-[3px] sm:h-3 ${bg}`} />
                 ))}
-                {(!data?.recentEvents || data.recentEvents.length === 0) && (
-                  <div className="card-inset rounded-xl px-3 py-2.5 text-[var(--text-muted)]">
-                    Continuous production commits across mobile, Go &amp; React repositories.
-                  </div>
-                )}
+              </div>
+            </div>
+
+            {/* Language Breakdown */}
+            <div className="mt-5">
+              <div className="mb-2 font-mono text-[11px] uppercase text-[var(--text-muted)]">
+                Language Distribution
+              </div>
+              <div className="flex h-2.5 w-full overflow-hidden rounded-full bg-[var(--bg-pill)]">
+                {(data?.languages || []).map((lang) => (
+                  <div
+                    key={lang.name}
+                    style={{
+                      width: `${lang.percentage}%`,
+                      backgroundColor: langColorMap[lang.name] || '#2563eb',
+                    }}
+                    title={`${lang.name}: ${lang.percentage}%`}
+                  />
+                ))}
+              </div>
+              <div className="mt-3 flex flex-wrap gap-x-3.5 gap-y-2 font-mono text-[11px]">
+                {(data?.languages || []).map((lang) => (
+                  <span key={lang.name} className="inline-flex items-center gap-1.5 text-[var(--text-primary)]">
+                    <span
+                      className="h-2 w-2 rounded-full"
+                      style={{ backgroundColor: langColorMap[lang.name] || '#2563eb' }}
+                    />
+                    <span>{lang.name}</span>
+                    <span className="text-[var(--text-muted)]">{lang.percentage}%</span>
+                  </span>
+                ))}
               </div>
             </div>
           </div>
 
-          {/* Right Pinned & Latest Repositories */}
-          <div className="grid min-w-0 gap-4 sm:grid-cols-2 lg:col-span-7 lg:content-start">
+          {/* Right Pinned & Latest Repositories (Equal Height 2x2 Grid) */}
+          <div className="grid min-w-0 auto-rows-fr gap-4 sm:grid-cols-2 lg:col-span-7">
             {reposToDisplay.map((repo, idx) => (
               <motion.a
                 key={repo.id}
@@ -222,7 +197,7 @@ export function GitHubSection() {
                 viewport={{ once: true }}
                 transition={{ delay: idx * 0.06 }}
                 whileHover={{ y: -4 }}
-                className="surface-card flex min-w-0 flex-col justify-between rounded-3xl p-5 sm:p-6"
+                className="surface-card flex h-full min-w-0 flex-col justify-between rounded-3xl p-5 sm:p-6"
               >
                 <div className="min-w-0">
                   <div className="flex items-center justify-between gap-2">
@@ -239,7 +214,7 @@ export function GitHubSection() {
                   </p>
                 </div>
 
-                <div className="mt-5 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 font-mono text-[11px] text-[var(--text-muted)]">
+                <div className="mt-4 flex items-center justify-between border-t border-[var(--border-subtle)] pt-3 font-mono text-[11px] text-[var(--text-muted)]">
                   <span className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
                     <span
                       className="h-2 w-2 rounded-full"
@@ -261,6 +236,39 @@ export function GitHubSection() {
               </motion.a>
             ))}
           </div>
+        </div>
+
+        {/* Bottom Full-Width Recent Activity Stream */}
+        <div className="surface-card mt-5 rounded-3xl p-5 sm:p-6">
+          <div className="mb-3 flex items-center justify-between gap-2 font-mono text-xs font-semibold text-[var(--accent-primary)]">
+            <span className="flex items-center gap-2">
+              <GitCommit className="h-4 w-4" />
+              RECENT ACTIVITY STREAM
+            </span>
+            <span className="text-[10px] font-normal text-[var(--text-muted)]">Latest Public Events</span>
+          </div>
+
+          {recentEvents.length > 0 ? (
+            <div className="grid gap-2.5 font-mono text-xs sm:grid-cols-2 lg:grid-cols-4">
+              {recentEvents.map((ev, idx) => (
+                <div
+                  key={ev.id || idx}
+                  className="card-inset flex min-w-0 items-center justify-between gap-2 rounded-xl px-3 py-2.5"
+                >
+                  <span className="min-w-0 truncate text-[var(--text-secondary)]">
+                    {ev.type?.replace('Event', '') || 'Push'} → {ev.repo?.name?.replace('Aakash9236/', '') || 'Repo'}
+                  </span>
+                  <span className="shrink-0 text-[10px] text-[var(--text-muted)]">
+                    {ev.created_at ? new Date(ev.created_at).toLocaleDateString() : 'Recent'}
+                  </span>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="card-inset rounded-xl px-3.5 py-2.5 font-mono text-xs text-[var(--text-muted)]">
+              Continuous production commits across mobile, Go &amp; React repositories.
+            </div>
+          )}
         </div>
       </div>
     </section>

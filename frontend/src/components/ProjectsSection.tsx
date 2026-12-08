@@ -45,7 +45,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 0.5 }}
-            className="surface-card group relative mb-8 overflow-hidden rounded-3xl border-[var(--accent-primary-border)] p-5 sm:mb-10 sm:p-8 lg:p-10"
+            className="surface-card group relative mb-6 overflow-hidden rounded-3xl border-[var(--accent-primary-border)] p-5 sm:mb-8 sm:p-8 lg:p-10"
           >
             <div className="relative grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-10">
               <div className="min-w-0 space-y-5 lg:col-span-7">
@@ -123,7 +123,7 @@ export function ProjectsSection({ projects }: ProjectsSectionProps) {
         )}
 
         {/* Production Portfolio Grid */}
-        <div className="grid gap-5 md:grid-cols-2 lg:gap-6">
+        <div className="grid auto-rows-fr gap-5 md:grid-cols-2 lg:gap-6">
           {secondary.map((proj, idx) => (
             <motion.article
               key={proj.id}

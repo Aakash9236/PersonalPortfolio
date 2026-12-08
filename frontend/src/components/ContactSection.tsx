@@ -1,7 +1,7 @@
 import { FormEvent, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Check, CheckCircle2, Copy, Download, Github, Linkedin, Mail, Phone, Send } from 'lucide-react';
-import { apiUrl, fetchJson, trackEvent } from '../lib/api';
+import { apiUrl, trackEvent } from '../lib/api';
 import { MagneticButton } from './motion/MagneticButton';
 
 export function ContactSection() {
@@ -20,26 +20,62 @@ export function ContactSection() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setError('');
-    if (form.message.trim().length < 10) {
+    const trimmedName = form.name.trim();
+    const trimmedEmail = form.email.trim();
+    const trimmedMessage = form.message.trim();
+
+    if (trimmedName.length < 2) {
+      setError('Please enter your name (at least 2 characters).');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmedEmail)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+    if (trimmedMessage.length < 10) {
       setError('Please include at least 10 characters in your message.');
       return;
     }
 
     setSubmitting(true);
     try {
-      await fetchJson('/api/contact', {
+      const res = await fetch(apiUrl('/api/contact'), {
         method: 'POST',
-        body: JSON.stringify(form),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: trimmedName,
+          email: trimmedEmail,
+          phone: form.phone.trim() || undefined,
+          subject: form.subject.trim() || undefined,
+          message: trimmedMessage,
+        }),
       });
+
+      if (res.status >= 400 && res.status < 500) {
+        const errBody = await res.json().catch(() => ({}));
+        setError(errBody.error || 'Please check your form fields and try again.');
+        return;
+      }
+
+      if (!res.ok) {
+        throw new Error(`Server error (${res.status})`);
+      }
+
       setSubmitted(true);
       setForm({ name: '', email: '', phone: '', subject: '', message: '' });
     } catch {
-      // Fallback to Formspree if the Node backend isn't running
+      // Fallback to Formspree only if the Node backend is unreachable or errors
       try {
         const res = await fetch('https://formspree.io/f/mrbeqndw', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(form),
+          body: JSON.stringify({
+            name: trimmedName,
+            email: trimmedEmail,
+            phone: form.phone.trim(),
+            subject: form.subject.trim(),
+            message: trimmedMessage,
+          }),
         });
         if (!res.ok) throw new Error('Submission failed');
         setSubmitted(true);
@@ -53,7 +89,7 @@ export function ContactSection() {
   };
 
   return (
-    <footer id="contact" className="relative border-t border-[var(--border-subtle)] pb-12 pt-16 sm:pb-14 sm:pt-20 lg:pt-24">
+    <footer id="contact" className="relative border-t border-[var(--border-subtle)] pb-8 pt-8 sm:pb-10 sm:pt-10 lg:pt-12">
       <div className="section-container">
         <div className="grid gap-8 lg:grid-cols-12 lg:gap-10">
           {/* Left Direct Channels */}
@@ -272,7 +308,7 @@ export function ContactSection() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-8 text-center font-mono text-xs text-[var(--text-muted)] sm:flex-row sm:text-left">
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-[var(--border-subtle)] pt-6 text-center font-mono text-xs text-[var(--text-muted)] sm:mt-10 sm:flex-row sm:text-left">
           <div>© {new Date().getFullYear()} Aakash Kumar Gupta • Crafted as a Full-Stack Engineering Product.</div>
           <div>React • Framer Motion • GSAP • Three.js • Node.js • Prisma • PostgreSQL</div>
         </div>

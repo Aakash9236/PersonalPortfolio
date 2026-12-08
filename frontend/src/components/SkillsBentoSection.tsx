@@ -328,7 +328,7 @@ export function SkillsBentoSection() {
         </div>
 
         {/* Organized Domain Filter Tabs */}
-        <div className="mb-7 flex flex-wrap gap-2">
+        <div className="mb-5 flex flex-wrap gap-2">
           {categories.map((cat) => {
             const active = filter === cat.id;
             return (
@@ -348,7 +348,7 @@ export function SkillsBentoSection() {
           })}
         </div>
 
-        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
+        <div className="grid auto-rows-fr grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-6">
           {visibleCards.map((card, index) => {
             const Icon = card.icon;
             return (
